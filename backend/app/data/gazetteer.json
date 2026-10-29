@@ -1,0 +1,226 @@
+{
+  "city": {
+    "name": "Shibuya District, Tokyo",
+    "short_name": "Shibuya",
+    "center": [35.6595, 139.7005],
+    "bbox": [[35.6405, 139.6760], [35.6860, 139.7180]]
+  },
+  "landmarks": [
+    {
+      "id": "shibuya-station",
+      "name": "Shibuya Station",
+      "aliases": ["shibuya station", "shibuya sta", "渋谷駅", "しぶやえき"],
+      "lat": 35.6580,
+      "lon": 139.7016,
+      "sensitivity": 0.95,
+      "tags": ["transit_hub", "rail", "high_footfall"]
+    },
+    {
+      "id": "shibuya-crossing",
+      "name": "Shibuya Scramble Crossing",
+      "aliases": ["shibuya crossing", "scramble crossing", "shibuya scramble", "渋谷スクランブル交差点", "スクランブル交差点"],
+      "lat": 35.6595,
+      "lon": 139.7005,
+      "sensitivity": 0.92,
+      "tags": ["pedestrian", "high_footfall", "tourist"]
+    },
+    {
+      "id": "hachiko-square",
+      "name": "Hachiko Square",
+      "aliases": ["hachiko square", "hachiko", "ハチ公前", "ハチ公広場"],
+      "lat": 35.6590,
+      "lon": 139.7006,
+      "sensitivity": 0.85,
+      "tags": ["pedestrian", "high_footfall"]
+    },
+    {
+      "id": "shibuya-scramble-square",
+      "name": "Shibuya Scramble Square",
+      "aliases": ["scramble square", "shibuya scramble square", "渋谷スクランブルスクエア"],
+      "lat": 35.6585,
+      "lon": 139.7020,
+      "sensitivity": 0.75,
+      "tags": ["retail", "high_footfall"]
+    },
+    {
+      "id": "shibuya-sky",
+      "name": "Shibuya Sky",
+      "aliases": ["shibuya sky", "渋谷スカイ"],
+      "lat": 35.6584,
+      "lon": 139.7021,
+      "sensitivity": 0.7,
+      "tags": ["retail", "tourist"]
+    },
+    {
+      "id": "shibuya-hikarie",
+      "name": "Shibuya Hikarie",
+      "aliases": ["hikarie", "shibuya hikarie", "渋谷ヒカリエ"],
+      "lat": 35.6590,
+      "lon": 139.7035,
+      "sensitivity": 0.7,
+      "tags": ["retail", "events"]
+    },
+    {
+      "id": "miyashita-park",
+      "name": "Miyashita Park",
+      "aliases": ["miyashita park", "miyashita", "宮下公園"],
+      "lat": 35.6618,
+      "lon": 139.7016,
+      "sensitivity": 0.55,
+      "tags": ["park", "public_space"]
+    },
+    {
+      "id": "shibuya-city-hall",
+      "name": "Shibuya City Hall",
+      "aliases": ["shibuya city hall", "city hall", "渋谷区役所"],
+      "lat": 35.6640,
+      "lon": 139.6982,
+      "sensitivity": 0.7,
+      "tags": ["civic", "public_space"]
+    },
+    {
+      "id": "shibuya-fire-station",
+      "name": "Shibuya Fire Station",
+      "aliases": ["shibuya fire station", "fire station", "渋谷消防署"],
+      "lat": 35.6620,
+      "lon": 139.7040,
+      "sensitivity": 0.8,
+      "tags": ["emergency_service"]
+    },
+    {
+      "id": "shibuya-elementary-school",
+      "name": "Shibuya Elementary School",
+      "aliases": ["shibuya elementary", "elementary school", "shibuya elementary school", "渋谷小学校"],
+      "lat": 35.6635,
+      "lon": 139.7055,
+      "sensitivity": 0.95,
+      "tags": ["school", "children"]
+    },
+    {
+      "id": "shibuya-medical-center",
+      "name": "Shibuya Medical Center",
+      "aliases": ["shibuya medical center", "medical center", "shibuya hospital", "渋谷医療センター"],
+      "lat": 35.6560,
+      "lon": 139.6930,
+      "sensitivity": 0.95,
+      "tags": ["hospital", "emergency_service"]
+    },
+    {
+      "id": "nhk-hall",
+      "name": "NHK Hall",
+      "aliases": ["nhk hall", "nhk", "nhkホール"],
+      "lat": 35.6655,
+      "lon": 139.6960,
+      "sensitivity": 0.8,
+      "tags": ["venue", "high_footfall"]
+    },
+    {
+      "id": "yoyogi-park",
+      "name": "Yoyogi Park",
+      "aliases": ["yoyogi park", "yoyogi", "代々木公園"],
+      "lat": 35.6717,
+      "lon": 139.6949,
+      "sensitivity": 0.45,
+      "tags": ["park", "public_space"]
+    },
+    {
+      "id": "harajuku-station",
+      "name": "Harajuku Station",
+      "aliases": ["harajuku station", "harajuku sta", "原宿駅"],
+      "lat": 35.6702,
+      "lon": 139.7027,
+      "sensitivity": 0.9,
+      "tags": ["transit_hub", "rail", "high_footfall"]
+    },
+    {
+      "id": "takeshita-street",
+      "name": "Takeshita Street",
+      "aliases": ["takeshita street", "takeshita", "竹下通り"],
+      "lat": 35.6716,
+      "lon": 139.7030,
+      "sensitivity": 0.75,
+      "tags": ["pedestrian", "high_footfall"]
+    },
+    {
+      "id": "meiji-jingu",
+      "name": "Meiji Jingu",
+      "aliases": ["meiji jingu", "meiji shrine", "明治神宮"],
+      "lat": 35.6764,
+      "lon": 139.6993,
+      "sensitivity": 0.4,
+      "tags": ["park", "heritage"]
+    },
+    {
+      "id": "ebisu-station",
+      "name": "Ebisu Station",
+      "aliases": ["ebisu station", "ebisu sta", "恵比寿駅"],
+      "lat": 35.6467,
+      "lon": 139.7101,
+      "sensitivity": 0.9,
+      "tags": ["transit_hub", "rail"]
+    },
+    {
+      "id": "daikanyama-station",
+      "name": "Daikanyama Station",
+      "aliases": ["daikanyama station", "daikanyama", "代官山駅"],
+      "lat": 35.6482,
+      "lon": 139.7032,
+      "sensitivity": 0.8,
+      "tags": ["transit_hub", "rail"]
+    },
+    {
+      "id": "national-stadium",
+      "name": "Japan National Stadium",
+      "aliases": ["national stadium", "japan national stadium", "国立競技場"],
+      "lat": 35.6799,
+      "lon": 139.7140,
+      "sensitivity": 0.92,
+      "tags": ["stadium", "event_crowd"]
+    },
+    {
+      "id": "route-246",
+      "name": "Route 246",
+      "aliases": ["route 246", "r246", "national route 246", "国道246号", "246号"],
+      "lat": 35.6588,
+      "lon": 139.6940,
+      "sensitivity": 0.82,
+      "tags": ["arterial_road"]
+    },
+    {
+      "id": "meiji-dori",
+      "name": "Meiji-dori",
+      "aliases": ["meiji-dori", "meiji dori", "明治通り"],
+      "lat": 35.6570,
+      "lon": 139.7060,
+      "sensitivity": 0.8,
+      "tags": ["arterial_road"]
+    },
+    {
+      "id": "aoyama-dori",
+      "name": "Aoyama-dori",
+      "aliases": ["aoyama-dori", "aoyama dori", "青山通り"],
+      "lat": 35.6625,
+      "lon": 139.7090,
+      "sensitivity": 0.8,
+      "tags": ["arterial_road"]
+    },
+    {
+      "id": "yamate-dori",
+      "name": "Yamate-dori",
+      "aliases": ["yamate-dori", "yamate dori", "山手通り"],
+      "lat": 35.6555,
+      "lon": 139.6950,
+      "sensitivity": 0.8,
+      "tags": ["arterial_road"]
+    },
+    {
+      "id": "komazawa-dori",
+      "name": "Komazawa-dori",
+      "aliases": ["komazawa-dori", "komazawa dori", "駒沢通り"],
+      "lat": 35.6500,
+      "lon": 139.6900,
+      "sensitivity": 0.78,
+      "tags": ["arterial_road"]
+    }
+  ]
+}

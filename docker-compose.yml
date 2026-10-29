@@ -1,0 +1,60 @@
+name: safesignal
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      SAFESIGN_DATABASE_URL: "sqlite:////data/safesignal.db"
+      SAFESIGN_ENVIRONMENT: "${SAFESIGN_ENVIRONMENT:-pilot}"
+      SAFESIGN_SEED_ON_STARTUP: "${SAFESIGN_SEED_ON_STARTUP:-true}"
+      SAFESIGN_ENABLE_DEMO_ENDPOINTS: "${SAFESIGN_ENABLE_DEMO_ENDPOINTS:-true}"
+      SAFESIGN_LLM_ENABLED: "${SAFESIGN_LLM_ENABLED:-false}"
+      SAFESIGN_LLM_BASE_URL: "${SAFESIGN_LLM_BASE_URL:-https://api.openai.com/v1}"
+      SAFESIGN_LLM_API_KEY: "${SAFESIGN_LLM_API_KEY:-}"
+      SAFESIGN_LLM_MODEL: "${SAFESIGN_LLM_MODEL:-gpt-4o-mini}"
+      SAFESIGN_LLM_TIMEOUT_SECONDS: "${SAFESIGN_LLM_TIMEOUT_SECONDS:-20}"
+      SAFESIGN_LLM_MAX_RETRIES: "${SAFESIGN_LLM_MAX_RETRIES:-1}"
+      SAFESIGN_LLM_TEMPERATURE: "${SAFESIGN_LLM_TEMPERATURE:-0}"
+      SAFESIGN_LLM_JSON_MODE: "${SAFESIGN_LLM_JSON_MODE:-true}"
+      SAFESIGN_LLM_STORE_RAW_RESPONSE: "${SAFESIGN_LLM_STORE_RAW_RESPONSE:-false}"
+      SAFESIGN_DEDUPE_RADIUS_METERS: "${SAFESIGN_DEDUPE_RADIUS_METERS:-400}"
+      SAFESIGN_DEDUPE_WINDOW_MINUTES: "${SAFESIGN_DEDUPE_WINDOW_MINUTES:-90}"
+      SAFESIGN_DEDUPE_REVIEW_THRESHOLD: "${SAFESIGN_DEDUPE_REVIEW_THRESHOLD:-0.62}"
+      SAFESIGN_DEDUPE_AUTO_MERGE_THRESHOLD: "${SAFESIGN_DEDUPE_AUTO_MERGE_THRESHOLD:-0.86}"
+      SAFESIGN_DEDUPE_MIN_TEXT_SIMILARITY_FOR_REVIEW: "${SAFESIGN_DEDUPE_MIN_TEXT_SIMILARITY_FOR_REVIEW:-0.28}"
+      SAFESIGN_DEDUPE_MIN_TEXT_SIMILARITY_FOR_MERGE: "${SAFESIGN_DEDUPE_MIN_TEXT_SIMILARITY_FOR_MERGE:-0.30}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - safesignal-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  safesignal-data:
