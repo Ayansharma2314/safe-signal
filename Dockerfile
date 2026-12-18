@@ -1,31 +1,19 @@
-FROM python:3.11-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    SAFESIGN_DATABASE_URL=sqlite:////data/safesignal.db
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY package.json package-lock.json ./
+RUN npm ci
 
-COPY app ./app
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+COPY . .
+RUN npm run build
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends gosu \
-    && rm -rf /var/lib/apt/lists/* \
-    && useradd --create-home --uid 10001 safesignal \
-    && mkdir -p /data \
-    && chown -R safesignal:safesignal /app /data \
-    && chmod 0755 /usr/local/bin/docker-entrypoint.sh
+FROM nginx:1.27-alpine
 
-ENTRYPOINT ["docker-entrypoint.sh"]
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
 
-EXPOSE 8000
+EXPOSE 80
 
-HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=5 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()"
-
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+HEALTHCHECK --interval=15s --timeout=5s --start-period=5s --retries=5 \
+    CMD wget -q --spider http://127.0.0.1/ || exit 1
