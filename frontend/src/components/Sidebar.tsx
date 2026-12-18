@@ -66,7 +66,7 @@ export function Sidebar({
             <Activity size={15} aria-hidden="true" />
           </span>
           <div>
-            <strong>{config?.city.name ?? "Shibuya District, Tokyo"}</strong>
+            <strong>{config?.city.name ?? "Raipur District, Chhattisgarh"}</strong>
             <span>Pilot control room</span>
           </div>
           <span className="live-dot" title="Demo environment" />

@@ -46,8 +46,8 @@ export const SOURCE_OPTIONS: Array<{ value: SourceKey; label: string; hint: stri
   { value: "crowd", label: "Crowd", hint: "Public report" },
 ];
 
-const jstDate = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Tokyo",
+const istDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
   day: "2-digit",
   month: "short",
   hour: "2-digit",
@@ -55,16 +55,16 @@ const jstDate = new Intl.DateTimeFormat("en-GB", {
   hour12: false,
 });
 
-const jstTime = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Tokyo",
+const istTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
   hour: "2-digit",
   minute: "2-digit",
   second: "2-digit",
   hour12: false,
 });
 
-const jstClock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Tokyo",
+const istClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
   weekday: "short",
   day: "2-digit",
   month: "short",
@@ -74,22 +74,22 @@ export function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "—";
   const value = new Date(iso);
   if (Number.isNaN(value.getTime())) return "—";
-  return `${jstDate.format(value)} JST`;
+  return `${istDate.format(value)} IST`;
 }
 
 export function formatTime(iso: string | null | undefined): string {
   if (!iso) return "—";
   const value = new Date(iso);
   if (Number.isNaN(value.getTime())) return "—";
-  return jstTime.format(value);
+  return istTime.format(value);
 }
 
 export function formatClock(date: Date): string {
-  return `${jstTime.format(date)} JST`;
+  return `${istTime.format(date)} IST`;
 }
 
 export function formatDateChip(date: Date): string {
-  return jstClock.format(date);
+  return istClock.format(date);
 }
 
 export function timeAgo(iso: string | null | undefined, now = Date.now()): string {

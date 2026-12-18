@@ -161,22 +161,22 @@ def sample_alerts() -> dict:
                 "id": "operator-collision",
                 "label": "Operator · collision",
                 "source": "operator",
-                "text": "Two-car collision on Meiji-dori near Shibuya Station. One driver is trapped and bleeding. Eastbound lane is blocked.",
-                "location_text": "Meiji-dori near Shibuya Station",
+                "text": "Two-car collision on GE Road near Raipur Junction. One driver is trapped and bleeding. Eastbound lane is blocked.",
+                "location_text": "GE Road near Raipur Junction",
             },
             {
                 "id": "cctv-smoke",
                 "label": "CCTV · smoke",
                 "source": "cctv",
-                "text": "Camera 7 reports thick smoke from a ventilation shaft at Shibuya Station. Staff are moving passengers toward Hachiko Square. No injuries reported.",
-                "location_text": "Shibuya Station",
+                "text": "Camera 7 reports thick smoke from a ventilation shaft at Raipur Junction. Staff are moving passengers toward Ghadi Chowk. No injuries reported.",
+                "location_text": "Raipur Junction",
             },
             {
                 "id": "sensor-flood",
                 "label": "Sensor · flooding",
                 "source": "sensor",
-                "text": "Water sensor reports 20 cm of standing water at the Miyashita Park underpass. Pedestrian route impassable, water still rising.",
-                "location_text": "Miyashita Park",
+                "text": "Water sensor reports 20 cm of standing water at the Katora Talab underpass. Pedestrian route impassable, water still rising.",
+                "location_text": "Katora Talab",
             },
         ]
     }

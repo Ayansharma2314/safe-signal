@@ -486,7 +486,7 @@ export function SystemPage({
             </span>
             <div>
               <span className="ops-label">Pilot area</span>
-              <strong>{config?.city.name ?? "Shibuya District, Tokyo"}</strong>
+              <strong>{config?.city.name ?? "Raipur District, Chhattisgarh"}</strong>
               <p>
                 {config
                   ? `Bounding box ${config.city.bbox.min_lat.toFixed(3)}, ${config.city.bbox.min_lon.toFixed(3)} → ${config.city.bbox.max_lat.toFixed(3)}, ${config.city.bbox.max_lon.toFixed(3)} · centre ${config.city.center.lat.toFixed(4)}, ${config.city.center.lon.toFixed(4)}`

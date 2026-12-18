@@ -8,12 +8,12 @@ HEADERS = {"X-Operator": "Test operator"}
 def _ingest(client, **overrides):
     payload = {
         "text": (
-            "Two-car collision at Shibuya Scramble Crossing. One driver is trapped and bleeding. "
+            "Two-car collision at Ghadi Chowk. One driver is trapped and bleeding. "
             "The eastbound lane is blocked."
         ),
         "source": "operator",
         "reporter": "Test reporter",
-        "location_text": "Shibuya Scramble Crossing",
+        "location_text": "Ghadi Chowk",
         "people_hint": 2,
     }
     payload.update(overrides)
@@ -52,7 +52,7 @@ def test_alert_ingest_produces_audited_deterministic_triage(client):
     ingest = _ingest(
         client,
         text=(
-            "Two-car collision on Meiji-dori near Shibuya Station. One driver is trapped and "
+            "Two-car collision on GE Road near Raipur Junction. One driver is trapped and "
             "bleeding. The eastbound lane is blocked."
         ),
         client_ref="api-test-collision",
@@ -104,9 +104,9 @@ def test_alert_validation_and_not_found_errors(client):
     partial_coordinates = client.post(
         "/api/alerts",
         json={
-            "text": "A collision with debris on the road near Shibuya Station.",
+            "text": "A collision with debris on the road near Raipur Junction.",
             "source": "operator",
-            "lat": 35.658,
+            "lat": 19.054,
         },
         headers=HEADERS,
     )
@@ -114,7 +114,7 @@ def test_alert_validation_and_not_found_errors(client):
 
     unknown_source = client.post(
         "/api/alerts",
-        json={"text": "A collision with debris on the road near Shibuya Station.", "source": "twitter"},
+        json={"text": "A collision with debris on the road near Raipur Junction.", "source": "twitter"},
         headers=HEADERS,
     )
     assert unknown_source.status_code == 422
@@ -127,16 +127,16 @@ def test_client_reference_is_idempotent_per_source(client):
         client,
         source="sensor",
         reporter="Sensor SH-04",
-        text="Water sensor reports 20 cm of standing water at the Miyashita Park underpass.",
-        location_text="Miyashita Park",
+        text="Water sensor reports 20 cm of standing water at the Katora Talab underpass.",
+        location_text="Katora Talab",
         client_ref="sensor-delivery-42",
     )
     second = _ingest(
         client,
         source="sensor",
         reporter="Sensor SH-04",
-        text="Water sensor reports 20 cm of standing water at the Miyashita Park underpass.",
-        location_text="Miyashita Park",
+        text="Water sensor reports 20 cm of standing water at the Katora Talab underpass.",
+        location_text="Katora Talab",
         client_ref="sensor-delivery-42",
     )
 
@@ -297,15 +297,15 @@ def test_duplicate_suggestion_can_be_merged(client):
     occurred_at = datetime.now(timezone.utc) - timedelta(minutes=20)
     first = _ingest(
         client,
-        text="Two-car collision at Shibuya Scramble Crossing; eastbound lane blocked by debris.",
-        location_text="Shibuya Scramble Crossing",
+        text="Two-car collision at Ghadi Chowk; eastbound lane blocked by debris.",
+        location_text="Ghadi Chowk",
         occurred_at=occurred_at.isoformat(),
         client_ref="duplicate-a",
     )
     second = _ingest(
         client,
-        text="Vehicle crash near Shibuya Scramble Crossing, one lane blocked. Fire crew requested.",
-        location_text="Shibuya Scramble Crossing",
+        text="Vehicle crash near Ghadi Chowk, one lane blocked. Fire crew requested.",
+        location_text="Ghadi Chowk",
         source="cctv",
         client_ref="duplicate-b",
     )
@@ -342,15 +342,15 @@ def test_duplicate_suggestion_can_be_rejected(client):
     occurred_at = datetime.now(timezone.utc) - timedelta(minutes=20)
     first = _ingest(
         client,
-        text="Two-car collision at Shibuya Scramble Crossing; eastbound lane blocked by debris.",
-        location_text="Shibuya Scramble Crossing",
+        text="Two-car collision at Ghadi Chowk; eastbound lane blocked by debris.",
+        location_text="Ghadi Chowk",
         occurred_at=occurred_at.isoformat(),
         client_ref="duplicate-reject-a",
     )
     second = _ingest(
         client,
-        text="Vehicle crash near Shibuya Scramble Crossing, one lane blocked. Fire crew requested.",
-        location_text="Shibuya Scramble Crossing",
+        text="Vehicle crash near Ghadi Chowk, one lane blocked. Fire crew requested.",
+        location_text="Ghadi Chowk",
         source="cctv",
         client_ref="duplicate-reject-b",
     )

@@ -68,7 +68,7 @@ export function Overview({
     <div className="page overview-page">
       <header className="page-header">
         <div>
-          <span className="eyebrow">Shibuya District · live operations</span>
+          <span className="eyebrow">{config?.city.name ?? "Raipur District, Chhattisgarh"} · live operations</span>
           <h1>Operations overview</h1>
           <p>
             Fragmented alerts become traceable records. Priority is deterministic; every safety decision stays
@@ -120,7 +120,7 @@ export function Overview({
         <KpiCard
           label="Resolved today"
           value={summary?.resolved_today ?? "—"}
-          hint="Since 00:00 JST"
+          hint="Since 00:00 IST"
           icon={CheckCircle2}
           tone="success"
         />

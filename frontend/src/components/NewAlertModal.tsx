@@ -27,36 +27,36 @@ const FALLBACK_SAMPLES = [
     id: "operator-collision",
     label: "Operator · collision",
     source: "operator" as SourceKey,
-    text: "Two-car collision on Meiji-dori near Shibuya Station. One driver is trapped and bleeding. Eastbound lane is blocked.",
-    location_text: "Meiji-dori near Shibuya Station",
+    text: "Two-car collision on GE Road near Raipur Junction. One driver is trapped and bleeding. Eastbound lane is blocked.",
+    location_text: "GE Road near Raipur Junction",
   },
   {
     id: "cctv-smoke",
     label: "CCTV · smoke",
     source: "cctv" as SourceKey,
-    text: "Camera 7 reports thick smoke from a ventilation shaft at Shibuya Station. Staff are moving passengers toward Hachiko Square. No injuries reported.",
-    location_text: "Shibuya Station",
+    text: "Camera 7 reports thick smoke from a ventilation shaft at Raipur Junction. Staff are moving passengers toward Ghadi Chowk. No injuries reported.",
+    location_text: "Raipur Junction",
   },
   {
     id: "sensor-flood",
     label: "Sensor · flooding",
     source: "sensor" as SourceKey,
-    text: "Water sensor reports 20 cm of standing water at the Miyashita Park underpass. Pedestrian route impassable, water still rising.",
-    location_text: "Miyashita Park",
+    text: "Water sensor reports 20 cm of standing water at the Katora Talab underpass. Pedestrian route impassable, water still rising.",
+    location_text: "Katora Talab",
   },
   {
     id: "crowd-cyclist",
     label: "Crowd · cyclist injury",
     source: "crowd" as SourceKey,
-    text: "A cyclist was knocked down by a delivery van at Shibuya Scramble Crossing. The cyclist is conscious but bleeding from the arm. Road is partially blocked.",
-    location_text: "Shibuya Scramble Crossing",
+    text: "A cyclist was knocked down by a delivery van at Ghadi Chowk. The cyclist is conscious but bleeding from the arm. Road is partially blocked.",
+    location_text: "Ghadi Chowk",
   },
   {
-    id: "operator-japanese",
-    label: "Operator · 日本語 report",
+    id: "operator-scooter",
+    label: "Operator · scooter collision",
     source: "operator" as SourceKey,
-    text: "渋谷駅前で自転車と歩行者の接触事故。1人が転倒し、意識はあるが足を負傷している。歩道の一部がふさがれている。",
-    location_text: "渋谷駅",
+    text: "A scooter and a pedestrian collided near the ticket counter at Gole Bazaar. One person fell and has a leg injury; part of the footpath is blocked.",
+    location_text: "Gole Bazaar",
   },
 ];
 
@@ -226,7 +226,7 @@ export function NewAlertModal({ operator, onClose, onCreated }: NewAlertModalPro
               className="input textarea report-textarea"
               rows={7}
               maxLength={2000}
-              placeholder="e.g. Two-car collision on Meiji-dori near Shibuya Station. One driver is trapped and bleeding. Eastbound lane is blocked."
+              placeholder="e.g. Two-car collision on GE Road near Raipur Junction. One driver is trapped and bleeding. Eastbound lane is blocked."
               value={text}
               onChange={(event) => {
                 setText(event.target.value);

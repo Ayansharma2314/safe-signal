@@ -1398,7 +1398,7 @@ function AuditTab({ detail }: { detail: IncidentDetail }) {
       </div>
       <div className="audit-footnote">
         <Clock3 size={13} aria-hidden="true" />
-        Times shown in JST. The export endpoint includes the full incident audit history.
+        Times shown in IST. The export endpoint includes the full incident audit history.
       </div>
     </div>
   );

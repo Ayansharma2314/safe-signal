@@ -69,7 +69,7 @@ export function Topbar({
         <div className="breadcrumb">
           <span className="breadcrumb-root">
             <Activity size={14} aria-hidden="true" />
-            {config?.city.short_name ?? "Shibuya"} control room
+            {config?.city.short_name ?? "Raipur"} control room
           </span>
           <span className="breadcrumb-sep">/</span>
           <strong>{viewLabel}</strong>

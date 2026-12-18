@@ -20,7 +20,7 @@ def _score(**overrides):
         location_sensitivity=0.9,
         corroboration_count=1,
         source="operator",
-        location_label="Shibuya Scramble Crossing",
+        location_label="Ghadi Chowk",
     )
     values.update(overrides)
     return compute_priority(**values)

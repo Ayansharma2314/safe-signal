@@ -28,12 +28,12 @@ SCENARIOS: list[dict] = [
     {
         "key": "collision-trapped",
         "text": (
-            "Two-car collision on Meiji-dori near Shibuya Station. One driver is trapped and bleeding. "
+            "Two-car collision on GE Road near Raipur Junction. One driver is trapped and bleeding. "
             "The eastbound lane is fully blocked and traffic is backing up."
         ),
         "source": "operator",
-        "reporter": "K. Sato",
-        "location_text": "Meiji-dori near Shibuya Station",
+        "reporter": "R. Deshmukh",
+        "location_text": "GE Road near Raipur Junction",
         "minutes_ago": 12,
         "people_hint": 2,
         "actions": ["acknowledge", "start_response", "brief", "checklist_done"],
@@ -41,149 +41,149 @@ SCENARIOS: list[dict] = [
     {
         "key": "smoke-station",
         "text": (
-            "CCTV cam 12 reports thick smoke coming from a ventilation shaft at Shibuya Station. "
-            "Staff are moving passengers toward Hachiko Square. No injuries reported."
+            "CCTV cam 12 reports thick smoke coming from a ventilation shaft at Raipur Junction. "
+            "Staff are moving passengers toward Ghadi Chowk. No injuries reported."
         ),
         "source": "cctv",
         "reporter": "CCTV cam 12",
-        "location_text": "Shibuya Station",
+        "location_text": "Raipur Junction",
         "minutes_ago": 6,
         "actions": ["acknowledge", "brief"],
     },
     {
         "key": "medical-collapse",
         "text": (
-            "Operator reports a person collapsed near the Hachiko Square exit at Shibuya Station. "
+            "Operator reports a person collapsed near the Telibandha Lake promenade. "
             "The person is conscious but pale and complaining of chest pain."
         ),
         "source": "operator",
-        "reporter": "M. Ito",
-        "location_text": "Hachiko Square",
+        "reporter": "M. Fernandes",
+        "location_text": "Telibandha Lake",
         "minutes_ago": 24,
     },
     {
         "key": "flood-underpass",
         "text": (
-            "Water sensor SH-04 reports 20 cm of standing water at the Miyashita Park underpass. "
+            "Water sensor SH-04 reports 20 cm of standing water at the Katora Talab underpass. "
             "The pedestrian route is impassable and water is still rising."
         ),
         "source": "sensor",
         "reporter": "Sensor SH-04",
-        "location_text": "Miyashita Park",
+        "location_text": "Katora Talab",
         "minutes_ago": 38,
     },
     {
         "key": "fuel-spill",
         "text": (
-            "Fuel spill from a stalled delivery truck on Route 246 near Shibuya Station. "
+            "Fuel spill from a stalled delivery truck on Station Road near Raipur Junction. "
             "About 20 litres on the road; a clean-up crew has been requested by the driver."
         ),
         "source": "operator",
-        "reporter": "T. Yamada",
-        "location_text": "Route 246 near Shibuya Station",
+        "reporter": "T. Sheikh",
+        "location_text": "Station Road near Raipur Junction",
         "minutes_ago": 52,
         "people_hint": 0,
     },
     {
         "key": "signal-failure",
         "text": (
-            "Signal failure at the Meiji-dori / Aoyama-dori junction. Traffic lights are dark in all "
+            "Signal failure at the GE Road / Jail Road junction. Traffic lights are dark in all "
             "directions and officers are directing traffic manually."
         ),
         "source": "sensor",
         "reporter": "Signal monitor",
-        "location_text": "Aoyama-dori",
+        "location_text": "GE Road",
         "minutes_ago": 70,
     },
     {
         "key": "suspicious-bag",
         "text": (
-            "Suspicious unattended bag reported near the ticket gates at Shibuya Station. "
+            "Suspicious unattended bag reported near the ticket gates at Raipur Junction. "
             "The area has been cordoned off as a precaution; no threat confirmed."
         ),
         "source": "crowd",
         "reporter": "Station security",
-        "location_text": "Shibuya Station",
+        "location_text": "Raipur Junction",
         "minutes_ago": 88,
     },
     {
         "key": "congestion",
         "text": (
-            "Heavy traffic queue on Meiji-dori northbound after an earlier lane closure. "
+            "Heavy traffic queue on GE Road eastbound after an earlier lane closure. "
             "Buses are delayed by about 15 minutes."
         ),
         "source": "operator",
         "reporter": "Traffic desk",
-        "location_text": "Meiji-dori",
+        "location_text": "GE Road",
         "minutes_ago": 18,
     },
     {
         "key": "resolved-collision",
         "text": (
-            "Minor collision between two cars at Ebisu Station. No injuries; both vehicles have "
+            "Minor collision between two cars at Pandri. No injuries; both vehicles have "
             "been moved to the side of the road."
         ),
         "source": "operator",
-        "reporter": "S. Mori",
-        "location_text": "Ebisu Station",
+        "reporter": "S. More",
+        "location_text": "Pandri",
         "minutes_ago": 180,
         "actions": ["resolve"],
     },
     {
         "key": "collision-pedestrian",
         "text": (
-            "Car crash at Shibuya Scramble Crossing involving a taxi and a pedestrian. "
+            "Car crash at Ghadi Chowk involving a taxi and a pedestrian. "
             "The pedestrian is injured and the south lane is blocked."
         ),
         "source": "operator",
-        "reporter": "R. Kobayashi",
-        "location_text": "Shibuya Scramble Crossing",
-        "minutes_ago": 16,
+        "reporter": "R. Kadam",
+        "location_text": "Ghadi Chowk",
+        "minutes_ago": 60,
     },
     {
         "key": "collision-pedestrian-cctv",
         "text": (
-            "Collision involving a taxi and a pedestrian at Shibuya Scramble Crossing. "
+            "Collision involving a taxi and a pedestrian at Ghadi Chowk. "
             "One person injured. South lane blocked."
         ),
         "source": "cctv",
         "reporter": "CCTV cam 3",
-        "location_text": "Shibuya Scramble Crossing",
+        "location_text": "Ghadi Chowk",
         "minutes_ago": 14,
     },
     {
         "key": "signal-damage",
         "text": (
-            "Traffic signal control box damaged at the Aoyama-dori junction. "
+            "Traffic signal control box damaged at the Jail Road junction. "
             "Signals are operating on flashing amber and officers are managing the junction."
         ),
         "source": "operator",
-        "reporter": "M. Aoki",
-        "location_text": "Aoyama-dori",
+        "reporter": "M. Ansari",
+        "location_text": "Jail Road",
         "minutes_ago": 60,
-        "lat": 35.6625,
-        "lon": 139.7090,
+        "lat": 21.2440,
+        "lon": 81.6320,
     },
     {
         "key": "signal-damage-report",
         "text": (
-            "Signal cabinet damaged at Aoyama-dori; lights are flashing amber and officers are "
+            "Signal cabinet damaged at Jail Road; lights are flashing amber and officers are "
             "directing traffic by hand."
         ),
         "source": "operator",
-        "reporter": "N. Endo",
-        "location_text": "Aoyama-dori",
+        "reporter": "N. Pillai",
+        "location_text": "Jail Road",
         "minutes_ago": 30,
     },
     {
-        "key": "japanese-collision",
+        "key": "scooter-collision",
         "text": (
-            "渋谷駅前で自転車と歩行者の接触事故。1人が転倒し、意識はあるが足を負傷している。"
-            "歩道の一部がふさがれている。"
+            "A scooter and a pedestrian collided near the ticket counter at Gole Bazaar. "
+            "One person fell and has a leg injury; part of the footpath is blocked."
         ),
         "source": "operator",
-        "reporter": "H. Suzuki",
-        "location_text": "渋谷駅",
+        "reporter": "H. Qureshi",
+        "location_text": "Gole Bazaar",
         "minutes_ago": 33,
         "people_hint": 1,
     },

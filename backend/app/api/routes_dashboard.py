@@ -26,11 +26,11 @@ def dashboard_summary(session: Session = Depends(get_db)) -> dict:
     by_status = Counter(incident.status for incident in active)
     by_category = Counter(incident.category for incident in active)
 
-    # The console reports "since 00:00 JST". JST has no daylight saving time,
+    # The console reports "since 00:00 IST". IST has no daylight saving time,
     # so a fixed offset is exact and avoids depending on a system tz database.
-    jst = timezone(timedelta(hours=9))
+    ist = timezone(timedelta(hours=5, minutes=30))
     start_of_day = (
-        datetime.now(jst)
+        datetime.now(ist)
         .replace(hour=0, minute=0, second=0, microsecond=0)
         .astimezone(timezone.utc)
     )

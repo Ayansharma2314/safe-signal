@@ -8,7 +8,7 @@ from app.domain.geo import resolve_location
 
 def test_category_and_signals_from_rules():
     extraction = extract_rules(
-        "Two-car collision at Shibuya Station. One driver is trapped and bleeding. "
+        "Two-car collision at Raipur Junction. One driver is trapped and bleeding. "
         "The eastbound lane is blocked."
     )
     assert extraction.category == "collision"
@@ -19,14 +19,14 @@ def test_category_and_signals_from_rules():
 
 
 def test_negated_injury_is_not_a_signal():
-    extraction = extract_rules("Smoke at Shibuya Station. No injuries reported; staff are evacuating the platform.")
+    extraction = extract_rules("Smoke at Raipur Junction. No injuries reported; staff are evacuating the platform.")
     assert "injury" not in extraction.flag_keys()
     assert extraction.people_bucket == "none"
     assert extraction.category == "fire"
 
 
 def test_person_collapsed_is_medical_not_structural_damage():
-    extraction = extract_rules("A person collapsed near Hachiko Square and is complaining of chest pain.")
+    extraction = extract_rules("A person collapsed near Carter Road promenade and is complaining of chest pain.")
     assert extraction.category == "medical"
     assert "structural_damage" not in extraction.flag_keys()
 
@@ -41,26 +41,26 @@ def test_japanese_alert_is_extracted():
 
 
 def test_word_number_people_count():
-    extraction = extract_rules("A crash near Shibuya Crossing left two people injured.")
+    extraction = extract_rules("A crash near Ghadi Chowk left two people injured.")
     assert extraction.people_count == 2
     assert extraction.people_bucket == "one_to_three"
 
 
 def test_relative_time_is_parsed():
     now = datetime(2026, 10, 28, 12, 0, tzinfo=timezone.utc)
-    extraction = extract_rules("A crash occurred 15 minutes ago near Ebisu Station.", now=now)
+    extraction = extract_rules("A crash occurred 15 minutes ago near Raipur Junction.", now=now)
     assert extraction.occurred_at is not None
     assert int((now - extraction.occurred_at).total_seconds()) == 900
 
 
 def test_llm_can_add_category_but_unknown_flags_are_dropped():
-    rules = extract_rules("An incident near Shibuya Station.")
+    rules = extract_rules("An incident near Raipur Junction.")
     merged = merge_llm_output(
         rules,
         {
             "title": "Platform incident",
             "category": "medical",
-            "location_text": "Shibuya Station",
+            "location_text": "Raipur Junction",
             "signals": [
                 {"flag": "injury", "evidence": "person holding their arm"},
                 {"flag": "made_up_flag", "evidence": "should be ignored"},
@@ -78,8 +78,8 @@ def test_llm_can_add_category_but_unknown_flags_are_dropped():
 
 
 def test_earliest_landmark_wins_for_location_context():
-    resolution = resolve_location("Meiji-dori near Shibuya Station")
-    assert resolution.label == "Meiji-dori"
+    resolution = resolve_location("GE Road near Raipur Junction")
+    assert resolution.label == "GE Road"
     assert resolution.precision == "landmark"
 
 
@@ -91,6 +91,6 @@ def test_unknown_location_is_explicitly_approximate():
 
 
 def test_explicit_coordinates_resolve_to_landmark():
-    resolution = resolve_location("Aoyama-dori", lat=35.6625, lon=139.7090)
+    resolution = resolve_location("Jail Road", lat=21.2440, lon=81.6320)
     assert resolution.precision == "exact"
-    assert resolution.label == "Aoyama-dori"
+    assert resolution.label == "Jail Road"

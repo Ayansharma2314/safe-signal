@@ -89,42 +89,42 @@ def create_alert(
 _DEMO_SCENARIOS: list[dict] = [
     {
         "text": (
-            "CCTV analytics detected a two-car collision blocking the eastbound lane on Meiji-dori "
-            "near Shibuya Station. Airbags deployed and at least two people are being assisted at the scene."
+            "CCTV analytics detected a two-car collision blocking the eastbound lane on GE Road "
+            "near Raipur Junction. Airbags deployed and at least two people are being assisted at the scene."
         ),
         "source": "cctv",
         "reporter": "CCTV cam 12",
-        "location_text": "Meiji-dori near Shibuya Station",
+        "location_text": "GE Road near Raipur Junction",
         "minutes_ago": 4,
     },
     {
         "text": (
-            "Operator reports heavy smoke coming from a service tunnel at Shibuya Station. "
-            "No injuries reported yet. Station staff are guiding passengers toward the Hachiko exit."
+            "Operator reports heavy smoke coming from a service tunnel at Raipur Junction. "
+            "No injuries reported yet. Station staff are guiding passengers toward Ghadi Chowk."
         ),
         "source": "operator",
-        "reporter": "A. Tanaka",
-        "location_text": "Shibuya Station",
+        "reporter": "A. Naik",
+        "location_text": "Raipur Junction",
         "minutes_ago": 2,
     },
     {
         "text": (
-            "Flood sensor SH-04 reports 18 cm of standing water at the Miyashita Park underpass. "
+            "Flood sensor SH-04 reports 18 cm of standing water at the Katora Talab underpass. "
             "The pedestrian route is impassable and water is still rising."
         ),
         "source": "sensor",
         "reporter": "Sensor SH-04",
-        "location_text": "Miyashita Park",
+        "location_text": "Katora Talab",
         "minutes_ago": 6,
     },
     {
         "text": (
-            "Report of a cyclist knocked down by a delivery van at the Shibuya Scramble Crossing. "
+            "Report of a cyclist knocked down by a delivery van at Ghadi Chowk. "
             "The cyclist is conscious but bleeding from the arm. Road is partially blocked."
         ),
         "source": "crowd",
         "reporter": "Public report",
-        "location_text": "Shibuya Scramble Crossing",
+        "location_text": "Ghadi Chowk",
         "minutes_ago": 3,
     },
 ]
