@@ -347,4 +347,5 @@ This is an honest MVP, not a certified emergency system.
 | Port already in use | Change the host side of the ports in `docker-compose.yml`, or stop the other process. |
 | Need a clean demo | `python -m app.seed --reset` locally or `docker compose down -v` with Docker. |
 #   s a f e - s i g n a l  
+ #   s a f e - s i g n a l  
  
